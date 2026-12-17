@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Pricing Plans</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #f1f5ff;
+    padding: 40px 15px;
+    color: #172554;
+}
+
+.container {
+    max-width: 1100px;
+    margin: auto;
+    text-align: center;
+}
+
+h1 {
+    font-size: 35px;
+    margin-bottom: 12px;
+}
+
+.subtitle {
+    color: #64748b;
+    margin-bottom: 25px;
+}
+
+.toggle {
+    margin-bottom: 35px;
+}
+
+.toggle button {
+    padding: 12px 25px;
+    border: none;
+    background: white;
+    color: #1e3a8a;
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+.toggle button.active {
+    background: #2563eb;
+    color: white;
+}
+
+.cards {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 25px;
+    align-items: center;
+}
+
+.card {
+    background: white;
+    padding: 30px 22px;
+    border-radius: 15px;
+    box-shadow: 0 8px 25px rgba(0,0,0,0.08);
+    position: relative;
+    transition: transform 0.25s ease,
+                box-shadow 0.25s ease;
+}
+
+.card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 16px 32px rgba(15,23,42,0.15);
+}
+
+.popular {
+    border: 3px solid #2563eb;
+    transform: scale(1.04);
+}
+
+.badge {
+    position: absolute;
+    top: -15px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: #2563eb;
+    color: white;
+    padding: 8px 18px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: bold;
+}
+
+.card h2 {
+    margin: 15px 0;
+}
+
+.price {
+    font-size: 38px;
+    font-weight: bold;
+    margin: 20px 0;
+    color: #2563eb;
+}
+
+.unit {
+    font-size: 14px;
+    color: #64748b;
+}
+
+ul {
+    list-style: none;
+    margin: 25px 0;
+}
+
+li {
+    padding: 10px 0;
+    border-bottom: 1px solid #e2e8f0;
+}
+
+.choose {
+    display: block;
+    text-decoration: none;
+    background: #2563eb;
+    color: white;
+    padding: 13px;
+    border-radius: 8px;
+    font-weight: bold;
+}
+
+.choose:hover {
+    background: #1e40af;
+}
+
+@media (max-width: 800px) {
+    .cards {
+        grid-template-columns: 1fr;
+        gap: 30px;
+    }
+
+    .popular {
+        transform: none;
+    }
+
+    h1 {
+        font-size: 28px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .card {
+        transition: none;
+    }
+
+    .card:hover {
+        transform: none;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<h1>Choose Your Plan</h1>
+
+<p class="subtitle">
+Simple and flexible pricing for everyone.
+</p>
+
+<div class="toggle">
+    <button id="monthly" class="active"
+    aria-pressed="true">Monthly</button>
+
+    <button id="yearly"
+    aria-pressed="false">Yearly</button>
+</div>
+
+<div class="cards">
+
+<div class="card">
+<h2>Starter</h2>
+<p>Perfect for beginners</p>
+
+<div class="price"
+data-monthly="199"
+data-yearly="1900">₹199
+<span class="unit">/month</span></div>
+
+<ul>
+<li>5 Projects</li>
+<li>Basic Support</li>
+<li>1 User</li>
+<li>Basic Features</li>
+</ul>
+
+<a href="#" class="choose">Get Started</a>
+</div>
+
+<div class="card popular">
+
+<span class="badge">POPULAR</span>
+
+<h2>Pro</h2>
+<p>Best for professionals</p>
+
+<div class="price"
+data-monthly="499"
+data-yearly="4790">₹499
+<span class="unit">/month</span></div>
+
+<ul>
+<li>Unlimited Projects</li>
+<li>Priority Support</li>
+<li>5 Users</li>
+<li>Advanced Features</li>
+</ul>
+
+<a href="#" class="choose">Choose Pro</a>
+</div>
+
+<div class="card">
+
+<h2>Team</h2>
+<p>Perfect for growing teams</p>
+
+<div class="price"
+data-monthly="899"
+data-yearly="8590">₹899
+<span class="unit">/month</span></div>
+
+<ul>
+<li>Unlimited Projects</li>
+<li>24/7 Support</li>
+<li>Unlimited Users</li>
+<li>All Features</li>
+</ul>
+
+<a href="#" class="choose">Choose Team</a>
+</div>
+
+</div>
+</div>
+
+<script>
+const monthly = document.getElementById("monthly");
+const yearly = document.getElementById("yearly");
+
+function setPeriod(period) {
+
+    document.querySelectorAll(".price").forEach(price => {
+
+        price.innerHTML =
+            "₹" + price.dataset[period] +
+            '<span class="unit">' +
+            (period === "monthly" ? "/month" : "/year") +
+            '</span>';
+
+    });
+
+    monthly.classList.toggle("active", period === "monthly");
+    yearly.classList.toggle("active", period === "yearly");
+
+    monthly.setAttribute("aria-pressed", period === "monthly");
+    yearly.setAttribute("aria-pressed", period === "yearly");
+}
+
+monthly.addEventListener("click", () => setPeriod("monthly"));
+yearly.addEventListener("click", () => setPeriod("yearly"));
+
+setPeriod("monthly");
+</script>
+
+</body>
+</html>
